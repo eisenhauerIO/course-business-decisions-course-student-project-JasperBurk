@@ -231,6 +231,33 @@ def heterogeneity(main_df):
     )
 
 
+CLAN_SHOWN = [
+    "propensity",
+    "disc_starts_365",
+    "days_since_discount",
+    "mean_cut_365",
+    "age_days",
+    "regular_usd",
+    "pre_trend",
+]
+
+
+def show_clan(clan):
+    """Most- vs least-affected fifth, for each sample and outcome (selected traits)."""
+    from IPython.display import display
+
+    cols = [
+        "characteristic",
+        "most_affected",
+        "least_affected",
+        "difference",
+        "p_adjusted",
+    ]
+    for (sample, outcome), t in clan.groupby(["sample", "outcome"], sort=False):
+        print(f"{sample} | {outcome}: most- vs least-affected fifth")
+        display(t[t["characteristic"].isin(CLAN_SHOWN)][cols].round(3))
+
+
 def depth(main_df):
     """Each depth versus not discounting: average over all game-events (ATE) and for the
     game-events that chose that depth (ATT); net revenue with and without the

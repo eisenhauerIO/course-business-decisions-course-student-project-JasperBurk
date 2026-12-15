@@ -16,7 +16,8 @@ With the thesis settings: discounting raises review activity by about 28% during
 | Folder | What it holds | Runs on GitHub? |
 | --- | --- | --- |
 | `project.ipynb` | The analysis and its reasoning, step by step | Yes, on every push (quick settings) |
-| `auxiliary/` | Notebook helpers; `estimates.py` calls the pipeline's own estimators | Yes |
+| `att_and_heterogeneity.ipynb` | Companion notebook: the main estimate step by step, and causal forest vs. OLS for heterogeneity | No (run locally) |
+| `auxiliary/` | Notebook helpers that keep data set-up, estimation calls and figures out of the notebooks (`att.py` serves the companion notebook); `estimates.py` calls the pipeline's own estimators | Yes |
 | `data/` | `events.parquet` and `events_daily.parquet`: the derived event data | — |
 | `pipeline/` | Builds the data (sample, reviews, prices, events) and runs the full analyses (`07_dml.py`, `08_heterogeneity.py`, `09_discount_depth.py`); estimation code in `dml_core.py` and `hetero.py` | No: needs API keys and days of downloading |
 | `collector/` | The daily Steam store collector (prices, player counts, top-seller rankings, front page) | No: runs on a schedule |

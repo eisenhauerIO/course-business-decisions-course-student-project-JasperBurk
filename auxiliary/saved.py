@@ -51,6 +51,12 @@ def weighting_test():
     ), int(w["n"])
 
 
+def weighting_test_table():
+    wt, n = weighting_test()
+    print(f"Change in log rank on the two parts of the revenue proxy, {n} game-events")
+    return wt
+
+
 # ---------------------------------------------------------------- segments
 def segment_checks():
     k = pd.read_csv(RESULTS / "segments" / "k_selection.csv")
@@ -59,6 +65,15 @@ def segment_checks():
     rob = pd.read_csv(RESULTS / "segments" / "robustness.csv")
     ch = pd.read_csv(RESULTS / "segments" / "segment_choice.csv")
     return k, tm, rob, ch
+
+
+def print_tag_mapping(tm):
+    print(
+        "Tag-to-audience mapping (held-out games): finds "
+        f"{tm['audience_neighbors_found_top20_predicted']:.0%} of a game's true top-20 "
+        f"audience neighbors, vs {tm['audience_neighbors_found_top20_tags_only']:.0%} "
+        "for tags alone"
+    )
 
 
 def segment_table(n=12):
@@ -179,6 +194,12 @@ def bw_sensitivity():
 
 def bw_figure():
     return RESULTS / "buy_or_wait" / "model_event_study.png"
+
+
+def show_bw_figure():
+    from IPython.display import Image, display
+
+    display(Image(filename=str(bw_figure())))
 
 
 # ---------------------------------------------------------------- review-flag checks

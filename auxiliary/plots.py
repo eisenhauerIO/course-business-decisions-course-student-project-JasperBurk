@@ -57,7 +57,9 @@ def plot_overlap(propensity, discounted):
     ax.set_title("Overlap: where both groups appear, they can be compared")
     ax.legend()
     fig.tight_layout()
-    return fig
+    plt.show()
+    inside = ((propensity >= 0.1) & (propensity <= 0.9)).mean()
+    print(f"Share of game-events with propensity in [0.1, 0.9]: {inside:.0%}")
 
 
 def plot_gates(gates, sample="busier games"):

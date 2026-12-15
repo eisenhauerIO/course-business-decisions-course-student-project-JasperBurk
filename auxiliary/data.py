@@ -32,6 +32,18 @@ def long_sample(main_df):
     return main_df.dropna(subset=["y_net", "r_net"]).reset_index(drop=True)
 
 
+def print_samples(events, main_df, long_df):
+    print(
+        f"{len(events):,} game-events: {events['app_id'].nunique():,} games x "
+        f"{events['sale'].nunique()} sales"
+    )
+    print(
+        f"Analysis sample: {len(main_df):,} game-events from "
+        f"{main_df['app_id'].nunique():,} games, {main_df['discounted'].mean():.0%} "
+        f"discounted; {len(long_df):,} with six weeks of follow-up"
+    )
+
+
 def check_columns(events):
     """The notebook needs events built by the current pipeline (batch 5b onward)."""
     need = ["r_net", "r_net_lag", "lvl_during", "depth_bin", "base_rate", "band"]

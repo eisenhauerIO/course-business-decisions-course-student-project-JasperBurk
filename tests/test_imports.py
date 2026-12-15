@@ -18,6 +18,31 @@ def test_imports():
     assert hasattr(plots, "plot_gates")
 
 
+def test_att_helpers():
+    from auxiliary import att
+
+    for name in (
+        "setup",
+        "cluster_ols",
+        "doubly_robust",
+        "predict_effects",
+        "gates",
+        "blp",
+    ):
+        assert hasattr(att, name)
+
+
+def test_cluster_ols_matches_known_slope():
+    from auxiliary import att
+
+    rng = np.random.default_rng(1)
+    g = np.repeat(np.arange(200), 5)
+    x = rng.normal(size=len(g))
+    y = 1.0 + 2.0 * x + rng.normal(size=200)[g] + rng.normal(size=len(g))
+    b, se = att.cluster_ols(y, np.column_stack([np.ones(len(g)), x]), g)
+    assert abs(b[1] - 2.0) < 4 * se[1]
+
+
 def _fake_events(n_games=300, n_events=6, effect=0.4, seed=0):
     rng = np.random.default_rng(seed)
     rows = []
